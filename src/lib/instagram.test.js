@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { normalizeInstagramUrl, getPublishedInstagramPosts, prepareInstagramSettings } from './instagram.js'
+import { normalizeInstagramUrl, getPublishedInstagramPosts, getHomeInstagramPosts, prepareInstagramSettings } from './instagram.js'
 
 test('accepts post and reel links and strips tracking parameters',()=>{
   assert.equal(normalizeInstagramUrl(' https://instagram.com/p/ABC_123-/?igsh=tracking#fragment '),'https://www.instagram.com/p/ABC_123-/')
@@ -22,4 +22,21 @@ test('saving preserves order and refuses duplicate or unsupported URLs',()=>{
   assert.deepEqual(result.posts.map(p=>p.id),['1','2'])
   assert.throws(()=>prepareInstagramSettings({posts:[post,{...post,id:'2'}]}),/já está cadastrado/)
   assert.throws(()=>prepareInstagramSettings({posts:[{...post,url:'https://instagram.com/user/'}]}),/post ou reel/)
+})
+test('home instagram posts respect showOnHome and homeLimit independently of portfolio toggle',()=>{
+  const posts=[
+    {id:'1',url:'https://instagram.com/p/a1/',status:'published'},
+    {id:'2',url:'https://instagram.com/p/a2/',status:'published'},
+    {id:'3',url:'https://instagram.com/p/a3/',status:'published'},
+    {id:'4',url:'https://instagram.com/p/a4/',status:'published'},
+    {id:'5',url:'https://instagram.com/p/a5/',status:'draft'},
+  ]
+  assert.deepEqual(getHomeInstagramPosts({enabled:false,showOnHome:true,homeLimit:3,posts}).map(p=>p.id),['1','2','3'])
+  assert.deepEqual(getHomeInstagramPosts({enabled:true,showOnHome:true,homeLimit:0,posts}).map(p=>p.id),['1','2','3','4'])
+  assert.deepEqual(getHomeInstagramPosts({enabled:true,showOnHome:false,homeLimit:3,posts}),[])
+  const prepared=prepareInstagramSettings({enabled:true,showOnHome:false,homeTitle:' Destaques ',homeSubtitle:' Veja mais ',homeLimit:3,posts:[posts[0]]})
+  assert.equal(prepared.showOnHome,false)
+  assert.equal(prepared.homeTitle,'Destaques')
+  assert.equal(prepared.homeSubtitle,'Veja mais')
+  assert.equal(prepared.homeLimit,3)
 })

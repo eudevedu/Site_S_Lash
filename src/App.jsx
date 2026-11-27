@@ -1,13 +1,12 @@
 import React, { lazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { SettingsProvider } from './context/SettingsContext'
 import { Toaster } from 'react-hot-toast'
 
 // Site Pages (Lazy)
 const Home = lazy(() => import('./site/pages/Home'))
-const Blog = lazy(() => import('./site/pages/Blog'))
-const Post = lazy(() => import('./site/pages/Post'))
+const Courses = lazy(() => import('./site/pages/Courses'))
 const Portfolio = lazy(() => import('./site/pages/Portfolio'))
 const ProjectDetail = lazy(() => import('./site/pages/ProjectDetail'))
 const DynamicPage = lazy(() => import('./site/pages/DynamicPage'))
@@ -17,6 +16,7 @@ const About = lazy(() => import('./site/pages/About'))
 const Booking = lazy(() => import('./site/pages/Booking'))
 const Services = lazy(() => import('./site/pages/Services'))
 const ServicesSettings = lazy(() => import('./admin/pages/ServicesSettings'))
+const CoursesSettings = lazy(() => import('./admin/pages/CoursesSettings'))
 
 // Admin Pages (Lazy)
 const AdminLayout = lazy(() => import('./admin/AdminLayout'))
@@ -83,8 +83,9 @@ export default function App() {
             <Routes>
               {/* Public Routes */}
               <Route path="/" element={<Home />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/:slug" element={<Post />} />
+              <Route path="/cursos" element={<Courses />} />
+              <Route path="/blog" element={<Navigate to="/cursos" replace />} />
+              <Route path="/blog/:slug" element={<Navigate to="/cursos" replace />} />
               <Route path="/sobre" element={<About />} />
               <Route path="/projetos" element={<Portfolio />} />
               <Route path="/portfolio" element={<Portfolio />} />
@@ -101,6 +102,7 @@ export default function App() {
               <Route path="/admin/reset-password" element={<ResetPassword />} />
               <Route path="/admin" element={<AdminLayout />}>
                 <Route index element={<Dashboard />} />
+                <Route path="courses" element={<CoursesSettings />} />
                 <Route path="posts" element={<PostsList />} />
                 <Route path="posts/new" element={<PostEditor />} />
                 <Route path="posts/edit/:id" element={<PostEditor />} />

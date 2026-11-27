@@ -71,7 +71,7 @@ export default function MediaLibrary() {
               <ImageIcon size={18} className="text-patriotic-green" />
               Upload de Arquivo
             </h3>
-            <ImageUploader onChange={() => fetchMedia()} value="" label="" />
+            <ImageUploader onChange={() => fetchMedia()} value="" label="" allowLibrary={false} />
           </div>
 
           <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">

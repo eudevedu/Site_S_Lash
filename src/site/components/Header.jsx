@@ -15,7 +15,7 @@ export default function Header() {
     document.addEventListener('keydown', handleKey)
     return () => document.removeEventListener('keydown', handleKey)
   }, [open])
-  const items = [{ name: 'Início', path: '/' }, { name: 'Sobre', path: '/sobre' }, { name: 'Serviços', path: '/servicos' }, { name: 'Portfólio', path: '/portfolio' }, { name: 'Journal', path: '/blog' }, ...navPages.map(p => ({ name: p.title, path: `/p/${p.slug}` }))]
+  const items = [{ name: 'Início', path: '/' }, { name: 'Sobre', path: '/sobre' }, { name: 'Serviços', path: '/servicos' }, { name: 'Portfólio', path: '/portfolio' }, { name: 'Cursos', path: '/cursos' }, ...navPages.map(p => ({ name: p.title, path: `/p/${p.slug}` }))]
   return <header className={`lash-header ${settings.nav.sticky ? 'is-sticky' : ''}`}>
     <div className="lash-container header-inner">
       <Link to="/" className="lash-brand" aria-label={`${settings.general.name} — início`}><span className="brand-monogram">{settings.general.shortName}</span><span><strong>{settings.general.name}</strong><small>{settings.general.headerSubtitle}</small></span></Link>

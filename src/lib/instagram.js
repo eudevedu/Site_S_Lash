@@ -8,16 +8,26 @@ export function normalizeInstagramUrl(value) {
     return match ? `https://www.instagram.com/${match[1]}/${match[2]}/` : null
   } catch { return null }
 }
-export function getPublishedInstagramPosts(config) {
-  if (!config?.enabled || !Array.isArray(config.posts)) return []
+function collectPublishedInstagramPosts(posts) {
+  if (!Array.isArray(posts)) return []
   const seen = new Set()
-  return config.posts.flatMap(post => {
+  return posts.flatMap(post => {
     if (!post || post.status !== 'published') return []
     const url = normalizeInstagramUrl(post.url)
     if (!url || seen.has(url)) return []
     seen.add(url)
     return [{ ...post, url }]
   })
+}
+export function getPublishedInstagramPosts(config) {
+  if (!config?.enabled) return []
+  return collectPublishedInstagramPosts(config.posts)
+}
+export function getHomeInstagramPosts(config) {
+  if (config?.showOnHome === false) return []
+  const posts = collectPublishedInstagramPosts(config?.posts)
+  const limit = Number(config?.homeLimit)
+  return Number.isInteger(limit) && limit > 0 ? posts.slice(0, limit) : posts
 }
 export function prepareInstagramSettings(config) {
   const seen = new Set()
@@ -28,5 +38,14 @@ export function prepareInstagramSettings(config) {
     seen.add(url)
     return {id:post.id,title:post.title?.trim() || '',url,status:post.status === 'published' ? 'published' : 'draft'}
   })
-  return {enabled:Boolean(config.enabled), title:config.title?.trim() || 'Olhares no Instagram', posts}
+  const limit = Number(config.homeLimit)
+  return {
+    enabled:Boolean(config.enabled),
+    showOnHome:config.showOnHome !== false,
+    title:config.title?.trim() || 'Olhares no Instagram',
+    homeTitle:config.homeTitle?.trim() || '',
+    homeSubtitle:config.homeSubtitle?.trim() || '',
+    homeLimit:[3, 6].includes(limit) ? limit : 0,
+    posts,
+  }
 }

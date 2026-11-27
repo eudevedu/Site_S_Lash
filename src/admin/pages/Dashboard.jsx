@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Eye, FileText, Users, Sparkles, ArrowUpRight, Plus, RefreshCw, AlertCircle } from 'lucide-react'
+import { Eye, GraduationCap, Users, Sparkles, ArrowUpRight, Plus, RefreshCw, AlertCircle } from 'lucide-react'
 import { supabase, isSupabaseConfigured } from '../../lib/supabase'
 import { useSettings } from '../../context/SettingsContext'
+import { getPublishedCourses } from '../../lib/courses'
 const shortcuts = [
   { to:'/admin/services', icon:Sparkles, title:'Seu menu de técnicas', description:'Apresente os serviços e efeitos disponíveis.' },
   { to:'/admin/projects/new', icon:Eye, title:'Um novo olhar', description:'Adicione um trabalho ao portfólio.' },
-  { to:'/admin/posts/new', icon:FileText, title:'Uma nova leitura', description:'Compartilhe cuidados no beauty journal.' },
+  { to:'/admin/courses', icon:GraduationCap, title:'Cursos & mentorias', description:'Gerencie turmas, formatos e inscrições.' },
   { to:'/admin/pages/home', icon:Plus, title:'A primeira impressão', description:'Atualize a foto e os destaques do portal.' },
 ]
 export default function Dashboard() {
@@ -24,21 +25,20 @@ export default function Dashboard() {
     async function load() {
       try {
         const results = await Promise.all([
-          supabase.from('posts').select('id',{count:'exact',head:true}).eq('status','published'),
           supabase.from('projects').select('id',{count:'exact',head:true}).eq('status','published'),
           supabase.from('leads').select('id',{count:'exact',head:true}),
           supabase.from('leads').select('id,name,email,phone,created_at,status').order('created_at',{ascending:false}).limit(4),
         ])
         const failed = results.find(result => result.error)
         if (failed) throw failed.error
-        if (active) { setStats({posts:results[0].count,projects:results[1].count,leads:results[2].count}); setRecent(results[3].data || []) }
+        if (active) { setStats({projects:results[0].count,leads:results[1].count}); setRecent(results[2].data || []) }
       } catch { if (active) setError('Não foi possível carregar os dados do estúdio. Verifique a conexão e tente novamente.') }
       finally { if (active) setLoading(false) }
     }
     load()
     return () => { active = false }
   }, [attempt])
-  const metrics = [{label:'Técnicas no portal',value:settings.services?.length || 0,icon:Sparkles,to:'/admin/services'}, {label:'Olhares publicados',value:stats?.projects,icon:Eye,to:'/admin/projects'}, {label:'Artigos publicados',value:stats?.posts,icon:FileText,to:'/admin/posts'}, {label:'Contatos recebidos',value:stats?.leads,icon:Users,to:'/admin/leads'}]
+  const metrics = [{label:'Técnicas no portal',value:settings.services?.length || 0,icon:Sparkles,to:'/admin/services'}, {label:'Olhares publicados',value:stats?.projects,icon:Eye,to:'/admin/projects'}, {label:'Cursos publicados',value:getPublishedCourses(settings.courses).length,icon:GraduationCap,to:'/admin/courses'}, {label:'Contatos recebidos',value:stats?.leads,icon:Users,to:'/admin/leads'}]
   return <div className="studio-dashboard"><div className="studio-page-heading"><div><span className="studio-eyebrow">SEU ESTÚDIO, EM CADA DETALHE</span><h1>Um olhar para o seu negócio.</h1><p>Cuide da sua presença online, dos seus trabalhos e de quem quer conhecer seu atendimento.</p></div><Link to="/admin/projects/new" className="studio-primary"><Plus size={17}/>Novo trabalho</Link></div>
     {error && <div className="studio-data-notice" role="alert"><AlertCircle size={18}/><span>{error}</span>{isSupabaseConfigured && <button onClick={() => setAttempt(n => n+1)} disabled={loading}><RefreshCw size={15}/>Tentar novamente</button>}</div>}
     <div className="studio-metrics">{metrics.map(({label,value,icon:Icon,to}) => <Link key={label} to={to} className="studio-metric"><div><Icon size={20} strokeWidth={1.5}/><ArrowUpRight size={15}/></div><strong>{value ?? (loading ? '…' : '—')}</strong><span>{label}</span></Link>)}</div>

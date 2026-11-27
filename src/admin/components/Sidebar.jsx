@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, FileText, Eye, Image, Settings, LogOut, Layers, Users, Tag, ClipboardList, User, History, Layout, Palette, X, ChevronLeft, ChevronsRight, Sparkles } from 'lucide-react'
+import { LayoutDashboard, GraduationCap, Eye, Image, Settings, LogOut, Layers, Users, Tag, ClipboardList, User, History, Layout, Palette, X, ChevronLeft, ChevronsRight, Sparkles } from 'lucide-react'
 import { preloadRoute } from '../../lib/preloadRoute'
 import { useAuth } from '../../hooks/useAuth'
 import { useSettings } from '../../context/SettingsContext'
@@ -8,13 +8,13 @@ export const adminNavigation = [
   { label: 'Seu estúdio', items: [
     { icon: LayoutDashboard, label: 'Visão geral', path: '/admin' },
     { icon: Sparkles, label: 'Técnicas & serviços', path: '/admin/services' },
+    { icon: GraduationCap, label: 'Cursos', path: '/admin/courses' },
     { icon: Eye, label: 'Portfólio de olhares', path: '/admin/projects' },
     { icon: Users, label: 'Contatos & interesses', path: '/admin/leads' },
     { icon: ClipboardList, label: 'Formulários', path: '/admin/forms' },
   ]},
   { label: 'Conteúdo do portal', items: [
     { icon: Layers, label: 'Páginas', path: '/admin/pages' },
-    { icon: FileText, label: 'Beauty journal', path: '/admin/posts' },
     { icon: Tag, label: 'Categorias', path: '/admin/categories' },
     { icon: User, label: 'Autores', path: '/admin/authors' },
     { icon: Image, label: 'Biblioteca de mídia', path: '/admin/media' },

@@ -16,7 +16,8 @@ import {
   AlertTriangle,
   X,
   Check,
-  User
+  User,
+  GraduationCap
 } from 'lucide-react'
 import { pagesApi } from '../../../lib/api/pages'
 import { formsApi } from '../../../lib/api/forms'
@@ -86,7 +87,7 @@ export default function PagesList() {
     { id: 'home', title: 'Página Inicial', slug: '', type: 'system', icon: Layout, editPath: '/admin/pages/home' },
     { id: 'sobre', title: 'Sobre', slug: 'sobre', type: 'system', icon: User, editPath: '/admin/pages/about' },
     { id: 'servicos', title: 'Serviços', slug: 'servicos', type: 'system', icon: Layout, editPath: '/admin/services' },
-    { id: 'blog', title: 'Beauty journal', slug: 'blog', type: 'system', icon: FileText, editPath: '/admin/posts' },
+    { id: 'cursos', title: 'Cursos', slug: 'cursos', type: 'system', icon: GraduationCap, editPath: '/admin/courses' },
     { id: 'projetos', title: 'Portfólio de olhares', slug: 'projetos', type: 'system', icon: Layout, editPath: '/admin/projects' },
   ]
 
@@ -259,7 +260,7 @@ export default function PagesList() {
         <div className="relative z-10 max-w-2xl">
           <h3 className="text-2xl font-bold mb-4">Dica de Gerenciamento</h3>
           <p className="text-slate-400 leading-relaxed">
-            As páginas do sistema (Início, Journal, Portfólio) são fundamentais e não podem ser excluídas, mas você pode editar todo o seu conteúdo a qualquer momento.
+            As páginas do sistema (Início, Sobre, Serviços, Cursos, Portfólio) são fundamentais e não podem ser excluídas, mas você pode editar todo o seu conteúdo a qualquer momento.
             Páginas customizadas e formulários que você criar podem ser removidos quando não forem mais necessários.
           </p>
         </div>
